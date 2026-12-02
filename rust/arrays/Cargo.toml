@@ -5,6 +5,7 @@ edition = "2024"
 
 [dependencies]
 criterion = "0.8.2"
+rand = "0.10.4"
 
 [[bench]]
 name = "bench_intersection"
