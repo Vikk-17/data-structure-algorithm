@@ -1,3 +1,4 @@
+#![allow(dead_code)]
 pub struct BitOperation;
 
 impl BitOperation {
@@ -13,7 +14,7 @@ impl BitOperation {
     }
 
     pub fn count_set_bits(mut n: i32) -> i32 {
-        // take mutaable local copy of n by mut n
+        // take mutable local copy of n by mut n
         // rust built-in method: n.count_ones()
         let mut count = 0;
         while n > 0 {
@@ -55,6 +56,52 @@ impl BitOperation {
     /// Check: n & (n-1)
     pub fn is_power_of_two(n: i32) -> bool {
         n > 0 && (n & (n-1) == 0)
+    }
+
+    /// Min bit flips to start -> goal
+    /// start 10; goal 7
+    /// Min bit flips: (start ^ goal) -> count total ones
+    pub fn min_bit_flips(start: i32, goal: i32) -> i32 {
+        // shadow the vars with mutatbility
+        // let mut start = start;
+        // let mut goal = goal;
+        // // 10 -> 1010; 7 -> 0111; xor -> 1101 -> 13
+        // let xor = start ^ goal;
+        // println!("XOR: {xor}");
+        // let mut one_count = 0;
+        //
+        // while goal > 0 {
+        //     if (goal & 1) != 0 {
+        //         one_count += 1;
+        //         println!("One counts: {one_count}");
+        //     }
+        //     goal >>= 1;
+        //     println!("start: {start}");
+        // }
+        // println!("One counts: {one_count}");
+        // one_count
+
+        (start ^ goal).count_ones() as i32
+    }
+
+    /// XOR of numbers in a Range L to R
+    pub fn xor_number_range(l: i32, r: i32) -> i32 {
+        let mut result = 0_i32;
+        for i in l..=r {
+            result ^= i;
+        }
+        result
+    }
+
+    /// Each element repeated twice except one
+    /// Return the number that has occurance of 1
+    pub fn single_number_twice(nums: Vec<i32>) -> i32 {
+        // let mut result = 0_i32;
+        // for num in nums.iter() {
+        //     result ^= num;
+        // }
+        // result
+        nums.iter().fold(0, |acc, &x| acc + x) as i32
     }
 }
 
