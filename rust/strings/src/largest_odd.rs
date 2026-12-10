@@ -1,3 +1,5 @@
+use std::collections::HashMap;
+
 pub struct StringSolution;
 
 impl StringSolution {
@@ -56,6 +58,35 @@ impl StringSolution {
         // false
 
         return s.len() == goal.len() && (s.clone() + &s).contains(&goal);
+    }
+
+    pub fn frequency_sort(s: String) -> String {
+        let mut freq_map = HashMap::new();
+        let mut ans = String::with_capacity(s.len());
+
+        for ch in s.chars() {
+            *freq_map.entry(ch).or_insert(0) += 1;
+        }
+        // Frequency map: {'t': 1, 'e': 2, 'r': 1} 
+        println!("Frequency map: {:?}", freq_map);
+
+        let mut pairs: Vec<(char, usize)> = freq_map.into_iter().collect();
+        // Pairs: [('t', 1), ('e', 2), ('r', 1)]
+        println!("Pairs: {:?}", pairs);
+        pairs.sort_unstable_by(|a, b| b.1.cmp(&a.1));
+        // Pairs: [('e', 2), ('t', 1), ('r', 1)]
+        println!("Pairs: {:?}", pairs);
+
+        // Build the answer
+        for (ch, count) in pairs {
+            // push ch * count (0 -> count) times
+            // a, 3 -> aaa
+            for _ in 0..count {
+                ans.push(ch);
+            }
+        }
+        // Result: "eetr"
+        ans
     }
 }
 

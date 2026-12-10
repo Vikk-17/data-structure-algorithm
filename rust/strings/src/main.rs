@@ -47,8 +47,13 @@ fn main() {
 
 
     // rotation of string
-    let s: String = "abcde".to_string();
-    let goal: String = "cdeab".to_string();
-    let result = StringSolution::rotate_string(s, goal);
+    // let s: String = "abcde".to_string();
+    // let goal: String = "cdeab".to_string();
+    // let result = StringSolution::rotate_string(s, goal);
+    // println!("Result: {:?}", result);
+
+    // sort chars by freq
+    let s: String = "tree".to_string();
+    let result = StringSolution::frequency_sort(s);
     println!("Result: {:?}", result);
 }

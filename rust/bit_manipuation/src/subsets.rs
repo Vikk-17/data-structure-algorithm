@@ -17,7 +17,7 @@ impl Subsets {
             // check for the set bit
             for i in 0..n {
                 // check for the set bit;
-                // if set take that number with index
+                // if set push the number
                 if (num & (1 << i)) != 0 {
                     sub_list.push(nums[i]);
                 }
