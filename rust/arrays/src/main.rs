@@ -7,7 +7,9 @@
 
 // mod rotate_matrix;
 
-mod largest_sum;
+// mod largest_sum;
+
+mod pascal_triangle;
 
 fn main() {
     // let mut nums: Vec<i32> = vec![1, 1, 2];
